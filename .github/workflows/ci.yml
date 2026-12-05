@@ -55,8 +55,12 @@ jobs:
   check:
     uses: pleme-io/substrate/.github/workflows/gem-ci.yml@main
 
+  resolve:
+    uses: pleme-io/substrate/.github/workflows/runner-resolve.yml@main
+
   spec:
-    runs-on: ubuntu-latest
+    needs: resolve
+    runs-on: ${{ needs.resolve.outputs.runner }}
     steps:
       - uses: actions/checkout@v4
         with:
